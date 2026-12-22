@@ -1,8 +1,12 @@
 # Board specific SELinux policy variable definitions
 SEPOLICY_PATH:= device/qcom/sepolicy_vndr/sm8450
 QSSI_SEPOLICY_PATH:= device/qcom/sepolicy
-BOARD_SYSTEM_EXT_PREBUILT_DIR := device/qcom/sepolicy/generic
-BOARD_PRODUCT_PREBUILT_DIR := device/qcom/sepolicy/generic/product
+# Android 17 build/make/core/config.mk declares BOARD_SYSTEM_EXT_PREBUILT_DIR
+# and BOARD_PRODUCT_PREBUILT_DIR obsolete (KATI_obsolete_var: any use is an
+# error). Their replacements, BOARD_SYSTEM_EXT_SEPOLICY_PREBUILT_DIRS and
+# BOARD_PRODUCT_SEPOLICY_PREBUILT_DIRS, hold frozen system_ext and product
+# public policy for a vendor policy older than the platform; this vendor
+# policy is built with the platform, so neither is set.
 SYS_ATTR_PROJECT_PATH := $(TOP)/device/qcom/sepolicy/generic/public/attribute
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS := \
     $(SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS) \
