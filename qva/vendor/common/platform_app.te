@@ -43,3 +43,15 @@ hal_client_domain(platform_app, vendor_hal_pasrmanager)
 
 # allow platform_app access to NFC service
 allow platform_app nfc_service:service_manager find;
+
+# Android 17 runs the apps signed with the platform key that target SDK 36 or lower (all the
+# Qualcomm and Xiaomi prebuilt apps) in platform_app_36, and platform_app only from SDK 37: the
+# same rules for both.
+hal_client_domain(platform_app_36, vendor_hal_perf)
+hal_client_domain(platform_app_36, vendor_hal_cvp)
+hal_client_domain(platform_app_36, vendor_hal_scve)
+get_prop(platform_app_36, vendor_mpctl_prop)
+hal_client_domain(platform_app_36, vendor_hal_qspmhal)
+hal_client_domain(platform_app_36, hal_fingerprint)
+hal_client_domain(platform_app_36, vendor_hal_pasrmanager)
+allow platform_app_36 nfc_service:service_manager find;

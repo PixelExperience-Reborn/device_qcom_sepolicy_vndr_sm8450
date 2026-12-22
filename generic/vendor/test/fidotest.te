@@ -33,6 +33,8 @@ userdebug_or_eng(`
   #Allow apps to interact with fido test daemons
   binder_call(vendor_fidotest, platform_app)
   binder_call(platform_app, vendor_fidotest)
+  binder_call(vendor_fidotest, platform_app_36)
+  binder_call(platform_app_36, vendor_fidotest)
   binder_call(vendor_fidotest, system_app)
   binder_call(system_app, vendor_fidotest)
 

@@ -54,3 +54,7 @@ allow vendor_hal_display_postproc_client vendor_hal_display_postproc_hwservice:h
 
 # Set vendor_qdcmss property
 set_prop(vendor_hal_display_color, vendor_qdcmss_prop);
+
+# Android 17: the platform apps that target SDK 36 or lower run in platform_app_36.
+binder_call(platform_app_36, vendor_hal_display_color_server)
+allow platform_app_36 vendor_hal_display_color_hwservice:hwservice_manager find;
